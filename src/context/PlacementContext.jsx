@@ -55,11 +55,15 @@ export function PlacementProvider({ children }) {
     setJobs(updatedJobs)
   }
 
-  const applyToJob = (job, student) => {
-    const duplicate = applications.some(
-      (app) => app.jobId === job.id && app.studentId === student.id
+  const hasAppliedToJob = (jobId, studentId) => {
+    if (!studentId) return false
+    return applications.some(
+      (app) => app.jobId === jobId && app.studentId === studentId
     )
-    if (duplicate) {
+  }
+
+  const applyToJob = (job, student) => {
+    if (hasAppliedToJob(job.id, student.id)) {
       return { ok: false, message: 'You have already applied for this job.' }
     }
 
@@ -104,6 +108,7 @@ export function PlacementProvider({ children }) {
     addJob,
     updateJob,
     deleteJob,
+    hasAppliedToJob,
     applyToJob,
     updateApplicationStatus,
     resetDemoData: handleResetDemoData,
