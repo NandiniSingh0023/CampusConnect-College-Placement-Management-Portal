@@ -4,11 +4,14 @@ import {
   Briefcase,
   Building2,
   Calendar,
+  CheckCircle2,
   Clock,
   MapPin,
   Tag,
 } from 'lucide-react'
+import ApplyFeedbackAlert from '../components/ApplyFeedbackAlert'
 import { usePlacement } from '../context/PlacementContext'
+import { useJobApply } from '../utils/useJobApply'
 
 /**
  * Job Details page displaying complete information for a single job listing.
@@ -16,6 +19,7 @@ import { usePlacement } from '../context/PlacementContext'
 function JobDetails() {
   const { id } = useParams()
   const { jobs } = usePlacement()
+  const { feedback, checkHasApplied, handleApply, clearFeedback } = useJobApply()
 
   const job = jobs.find((item) => item.id === id)
 
@@ -39,6 +43,7 @@ function JobDetails() {
   }
 
   const skillsList = Array.isArray(job.skills) ? job.skills : []
+  const alreadyApplied = checkHasApplied(job.id)
 
   return (
     <div className="page-wrapper">
@@ -64,8 +69,11 @@ function JobDetails() {
       </section>
 
       <section className="section">
-        <div className="container job-details-grid">
-          <article className="panel-card">
+        <div className="container">
+          <ApplyFeedbackAlert feedback={feedback} onDismiss={clearFeedback} />
+
+          <div className="job-details-grid">
+            <article className="panel-card">
             <h2>Role Overview &amp; Description</h2>
             <p style={{ color: 'var(--color-text-muted)', marginTop: '0.65rem' }}>
               {job.description}
@@ -130,10 +138,31 @@ function JobDetails() {
               )}
             </ul>
 
-            <Link to="/login" className="btn btn-primary" style={{ width: '100%' }}>
-              Sign In as Student to Apply
-            </Link>
+            {alreadyApplied ? (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                <span
+                  className="applied-pill"
+                  style={{ justifyContent: 'center', padding: '0.65rem 1rem' }}
+                >
+                  <CheckCircle2 size={16} />
+                  Already Applied
+                </span>
+                <Link to="/student/applications" className="btn btn-outline" style={{ width: '100%' }}>
+                  View My Applications
+                </Link>
+              </div>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary"
+                style={{ width: '100%' }}
+                onClick={() => handleApply(job)}
+              >
+                Apply Now
+              </button>
+            )}
           </aside>
+          </div>
         </div>
       </section>
     </div>
