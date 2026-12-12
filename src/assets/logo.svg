@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" fill="none">
+  <defs>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#7C3AED" />
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#logoGrad)" />
+  <path d="M24 11L9 18.5L24 26L39 18.5L24 11Z" fill="#FFFFFF" />
+  <path d="M15 23V31C15 33.8 19 36.5 24 36.5C29 36.5 33 33.8 33 31V23L24 27.5L15 23Z" fill="#E0E7FF" />
+  <rect x="36" y="19.5" width="2.5" height="11" rx="1.25" fill="#FFFFFF" />
+  <text x="60" y="31" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0F172A">
+    Campus<tspan fill="#2563EB">Connect</tspan>
+  </text>
+</svg>
