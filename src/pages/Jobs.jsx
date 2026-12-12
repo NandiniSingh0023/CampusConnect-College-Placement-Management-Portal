@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Briefcase, Building2, RotateCcw, Search } from 'lucide-react'
 import JobCard from '../components/JobCard'
+import ApplyFeedbackAlert from '../components/ApplyFeedbackAlert'
 import { usePlacement } from '../context/PlacementContext'
+import { useJobApply } from '../utils/useJobApply'
 import { JOB_CATEGORIES } from '../data/sampleJobs'
 
 /**
@@ -10,6 +12,7 @@ import { JOB_CATEGORIES } from '../data/sampleJobs'
  */
 function Jobs() {
   const { jobs } = usePlacement()
+  const { feedback, checkHasApplied, handleApply, clearFeedback } = useJobApply()
   const [titleQuery, setTitleQuery] = useState('')
   const [companyQuery, setCompanyQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('All')
@@ -111,6 +114,8 @@ function Jobs() {
             </span>
           </div>
 
+          <ApplyFeedbackAlert feedback={feedback} onDismiss={clearFeedback} />
+
           {filteredJobs.length === 0 ? (
             <div className="panel-card" style={{ textAlign: 'center', padding: '2.5rem' }}>
               <Briefcase size={32} style={{ color: 'var(--color-primary)', marginBottom: '0.5rem' }} />
@@ -127,7 +132,12 @@ function Jobs() {
           ) : (
             <div className="jobs-grid">
               {filteredJobs.map((job) => (
-                <JobCard key={job.id} job={job} />
+                <JobCard
+                  key={job.id}
+                  job={job}
+                  hasApplied={checkHasApplied(job.id)}
+                  onApply={handleApply}
+                />
               ))}
             </div>
           )}
