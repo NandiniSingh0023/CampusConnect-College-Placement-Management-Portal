@@ -93,6 +93,15 @@ export function saveJobs(jobs) {
 }
 
 /**
+ * Remove a job listing by ID from LocalStorage and return the remaining jobs.
+ */
+export function removeJobFromStorage(jobId) {
+  const updatedJobs = getJobs().filter((job) => job.id !== jobId)
+  saveJobs(updatedJobs)
+  return updatedJobs
+}
+
+/**
  * Return all job applications, seeding initial demo applications if unset.
  */
 export function getApplications() {
@@ -109,6 +118,17 @@ export function getApplications() {
  */
 export function saveApplications(applications) {
   writeToStorage(STORAGE_KEYS.APPLICATIONS, applications)
+}
+
+/**
+ * Update a single application's status in LocalStorage and return updated list.
+ */
+export function updateApplicationStatusInStorage(applicationId, newStatus) {
+  const updatedApplications = getApplications().map((app) =>
+    app.id === applicationId ? { ...app, status: newStatus } : app
+  )
+  saveApplications(updatedApplications)
+  return updatedApplications
 }
 
 /**

@@ -3,10 +3,12 @@ import {
   getApplications,
   getJobs,
   getProfiles,
+  removeJobFromStorage,
   resetAllDemoData,
   saveApplications,
   saveJobs,
   saveProfiles,
+  updateApplicationStatusInStorage,
 } from '../utils/storage'
 
 const PlacementContext = createContext(null)
@@ -50,8 +52,7 @@ export function PlacementProvider({ children }) {
   }
 
   const deleteJob = (jobId) => {
-    const updatedJobs = jobs.filter((job) => job.id !== jobId)
-    saveJobs(updatedJobs)
+    const updatedJobs = removeJobFromStorage(jobId)
     setJobs(updatedJobs)
   }
 
@@ -86,10 +87,10 @@ export function PlacementProvider({ children }) {
   }
 
   const updateApplicationStatus = (applicationId, newStatus) => {
-    const updatedApplications = applications.map((app) =>
-      app.id === applicationId ? { ...app, status: newStatus } : app
+    const updatedApplications = updateApplicationStatusInStorage(
+      applicationId,
+      newStatus
     )
-    saveApplications(updatedApplications)
     setApplications(updatedApplications)
   }
 
