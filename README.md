@@ -215,3 +215,73 @@ npm run preview
 - Add resume PDF upload and recruiter company dashboards.
 - Send automated email notifications when application statuses change.
 - Add eligibility filtering based on CGPA and graduation year.
+
+---
+
+## 14. College Viva Questions & Answers (22 Q&As)
+
+1. **What is CampusConnect?**
+   CampusConnect is a frontend-only College Placement Management Portal built with React, Vite, React Router DOM, and browser LocalStorage to help students find campus jobs and track applications.
+
+2. **Why did you use React.js and Vite instead of plain HTML/CSS/JS?**
+   React makes it easy to reuse components like `Navbar`, `JobCard`, `StatusBadge`, and `DashboardLayout` across 13 pages, while Vite gives instant local development and an optimized production bundle (`dist/`).
+
+3. **Does this project have a backend or database?**
+   No. It is a frontend-only project. All data (users, profiles, jobs, and applications) is stored in the browser's `localStorage` for demonstration purposes.
+
+4. **How does browser `localStorage` work?**
+   `localStorage` stores key-value pairs as strings inside the browser. We use `JSON.stringify()` before calling `localStorage.setItem()` and `JSON.parse()` after calling `localStorage.getItem()`.
+
+5. **Does data stay saved if I refresh the browser?**
+   Yes. Unlike React `useState` memory (which resets on refresh), `localStorage` persists across page reloads and browser restarts on the same device and browser.
+
+6. **How do jobs appear immediately on the first visit?**
+   In `src/utils/storage.js`, `getJobs()` checks if `cc_demo_jobs` exists in `localStorage`. If not, it automatically seeds the 8 initial sample jobs from `src/data/sampleJobs.js`.
+
+7. **What is the purpose of `Reset Demo Data`?**
+   During testing or a viva, you might delete jobs or change statuses. Clicking `Reset Demo Data` calls `resetAllDemoData()` to restore the initial 8 jobs, demo accounts, demo profile, and sample applications.
+
+8. **Why do you say the login and admin features are "demonstration-only"?**
+   Because passwords and role flags (`student` / `admin`) are stored in client-side `localStorage`, anyone can inspect them in browser DevTools. Real production security requires a backend server, password hashing, and server-side authorization.
+
+9. **What is React Context and why did you use `AuthContext` and `PlacementContext`?**
+   React Context lets multiple components access shared state (like `currentUser`, `jobs`, and `applications`) via `useAuth()` and `usePlacement()` without passing props manually through every intermediate component.
+
+10. **How does React Router DOM work in this project?**
+    `BrowserRouter` wraps the app in `src/main.jsx`, and `<Routes>` in `src/App.jsx` maps each URL path (like `/jobs`, `/jobs/:id`, `/student/dashboard`) to its page component without reloading the whole HTML page.
+
+11. **What is the difference between `<Link>` and `<NavLink>`?**
+    Both navigate between routes without a page reload, but `<NavLink>` also knows whether its route is currently active (`isActive`), which we use to highlight the active tab in the navbar and sidebar.
+
+12. **How does the Job Details page know which job to show?**
+    The route is `/jobs/:id`. Inside `JobDetails.jsx`, `useParams()` reads `id` from the URL and searches the `jobs` array with `.find((item) => item.id === id)`.
+
+13. **What happens if someone opens an invalid URL or deleted job ID?**
+    Unknown routes hit `path="*"` and render `NotFound.jsx` (404 page), while an invalid job ID in `JobDetails.jsx` shows a friendly "Job Not Found" card with a link back to `/jobs`.
+
+14. **How do search by job title, search by company, and category filtering work together?**
+    `Jobs.jsx` keeps `titleQuery`, `companyQuery`, and `selectedCategory` in React state and filters `jobs` using `.filter()` so a job is displayed only when all three conditions match.
+
+15. **How do you prevent a student from applying twice to the same job?**
+    `hasAppliedToJob(jobId, studentId)` checks `applications.some(...)` for a matching `jobId` and `studentId`. Both the UI (showing an `Applied` badge) and `applyToJob()` block duplicate submissions.
+
+16. **What are the three application statuses supported?**
+    `Pending`, `Accepted`, and `Rejected`, each rendered cleanly by `StatusBadge.jsx` with a matching color and icon.
+
+17. **How does the Demo Admin add, edit, and delete jobs?**
+    `ManageJobs.jsx` reuses `JobForm.jsx` for both adding (`addJob`) and editing (`updateJob`), and uses a two-click confirmation before calling `deleteJob(job.id)`.
+
+18. **Why did you create `ProtectedRoute.jsx`?**
+    It checks if a demo user is signed in and matches `allowedRole` (`student` or `admin`). If not, it redirects to `/login` or the user's own dashboard so navigation stays clean.
+
+19. **How did you avoid duplicating code between `Jobs.jsx` and `JobDetails.jsx`?**
+    We extracted the shared apply/duplicate-check/alert logic into the custom hook `src/utils/useJobApply.js` and the shared alert UI into `src/components/ApplyFeedbackAlert.jsx`.
+
+20. **Why is `ScrollToTop.jsx` included in `App.jsx`?**
+    In a Single-Page Application, changing routes does not automatically scroll the window back to the top. `ScrollToTop` uses `useEffect` on `pathname` to run `window.scrollTo(0, 0)`.
+
+21. **Why is `vercel.json` needed when deploying a React + Vite app on Vercel?**
+    Refreshing a nested route like `/jobs/job-1` directly asks Vercel for that path on the server. `vercel.json` rewrites `/(.*)` to `/index.html` so React Router loads properly instead of showing a Vercel 404 page.
+
+22. **How did you make the website responsive for mobile and desktop?**
+    We used CSS Grid, Flexbox, responsive `overflow-x: auto` table wrappers, a collapsible mobile hamburger menu in `Navbar.jsx`, and `@media` breakpoints (`900px`, `768px`, `600px`) in `src/index.css`.
