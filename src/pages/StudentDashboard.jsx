@@ -10,7 +10,12 @@ import { usePlacement } from '../context/PlacementContext'
  */
 function StudentDashboard() {
   const { currentUser } = useAuth()
-  const { jobs, applications } = usePlacement()
+  const { jobs, applications, profiles } = usePlacement()
+
+  const studentProfile = profiles[currentUser?.id]
+  const hasCompletedProfile = Boolean(
+    studentProfile?.college && studentProfile?.course && studentProfile?.department
+  )
 
   const studentApplications = applications.filter(
     (app) => app.studentId === currentUser?.id
@@ -115,16 +120,21 @@ function StudentDashboard() {
 
       <div className="panel-card quick-links-card">
         <div>
-          <h3>Keep Your Placement Profile Ready</h3>
+          <h3>
+            {hasCompletedProfile
+              ? `${studentProfile.course} (${studentProfile.department})`
+              : 'Keep Your Placement Profile Ready'}
+          </h3>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.9rem', marginTop: '0.25rem' }}>
-            Ensure your college, department, skills, and graduation year are up to date before
-            applying.
+            {hasCompletedProfile
+              ? `${studentProfile.college} • Class of ${studentProfile.graduationYear} • Skills: ${studentProfile.skills}`
+              : 'Ensure your college, department, skills, and graduation year are up to date before applying.'}
           </p>
         </div>
         <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
           <Link to="/student/profile" className="btn btn-secondary btn-sm">
             <User size={15} />
-            Edit Student Profile
+            {hasCompletedProfile ? 'Update Profile' : 'Complete Profile'}
           </Link>
           <Link to="/student/applications" className="btn btn-outline btn-sm">
             My Applications
