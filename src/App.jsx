@@ -6,6 +6,7 @@ import Home from './pages/Home'
 import About from './pages/About'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import StudentDashboard from './pages/StudentDashboard'
 import NotFound from './pages/NotFound'
 
 function DashboardPlaceholder({ title }) {
@@ -38,7 +39,7 @@ function App() {
             path="/student/dashboard"
             element={
               <ProtectedRoute allowedRole="student">
-                <DashboardPlaceholder title="Student Dashboard" />
+                <StudentDashboard />
               </ProtectedRoute>
             }
           />
