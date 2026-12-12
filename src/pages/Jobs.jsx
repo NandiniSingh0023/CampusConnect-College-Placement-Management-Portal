@@ -1,24 +1,41 @@
 import { useState } from 'react'
-import { Briefcase, Building2, Search } from 'lucide-react'
+import { Briefcase, Building2, RotateCcw, Search } from 'lucide-react'
 import JobCard from '../components/JobCard'
 import { usePlacement } from '../context/PlacementContext'
+import { JOB_CATEGORIES } from '../data/sampleJobs'
 
 /**
- * Job Listings page displaying available campus placement opportunities with search.
+ * Job Listings page displaying available campus placement opportunities
+ * with search by title/company and category filtering.
  */
 function Jobs() {
   const { jobs } = usePlacement()
   const [titleQuery, setTitleQuery] = useState('')
   const [companyQuery, setCompanyQuery] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('All')
+
+  const categories = Array.from(
+    new Set([...JOB_CATEGORIES, ...jobs.map((job) => job.category).filter(Boolean)])
+  )
 
   const normalizedTitle = titleQuery.trim().toLowerCase()
   const normalizedCompany = companyQuery.trim().toLowerCase()
+  const hasActiveFilters =
+    Boolean(normalizedTitle) || Boolean(normalizedCompany) || selectedCategory !== 'All'
 
   const filteredJobs = jobs.filter((job) => {
     const matchesTitle = job.title.toLowerCase().includes(normalizedTitle)
     const matchesCompany = job.company.toLowerCase().includes(normalizedCompany)
-    return matchesTitle && matchesCompany
+    const matchesCategory =
+      selectedCategory === 'All' || job.category === selectedCategory
+    return matchesTitle && matchesCompany && matchesCategory
   })
+
+  const clearFilters = () => {
+    setTitleQuery('')
+    setCompanyQuery('')
+    setSelectedCategory('All')
+  }
 
   return (
     <div className="page-wrapper">
@@ -60,6 +77,30 @@ function Jobs() {
                   onChange={(e) => setCompanyQuery(e.target.value)}
                 />
               </div>
+
+              <select
+                className="form-select"
+                aria-label="Filter by job category"
+                value={selectedCategory}
+                onChange={(e) => setSelectedCategory(e.target.value)}
+              >
+                <option value="All">All Categories</option>
+                {categories.map((category) => (
+                  <option key={category} value={category}>
+                    {category}
+                  </option>
+                ))}
+              </select>
+
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={clearFilters}
+                disabled={!hasActiveFilters}
+              >
+                <RotateCcw size={15} />
+                Clear
+              </button>
             </div>
           </div>
 
@@ -74,9 +115,14 @@ function Jobs() {
             <div className="panel-card" style={{ textAlign: 'center', padding: '2.5rem' }}>
               <Briefcase size={32} style={{ color: 'var(--color-primary)', marginBottom: '0.5rem' }} />
               <h3>No Matching Job Listings</h3>
-              <p style={{ color: 'var(--color-text-muted)', marginTop: '0.35rem' }}>
-                Try adjusting your job title or company search query.
+              <p style={{ color: 'var(--color-text-muted)', marginTop: '0.35rem', marginBottom: '1rem' }}>
+                Try adjusting your job title, company search, or category filter.
               </p>
+              {hasActiveFilters && (
+                <button type="button" className="btn btn-outline btn-sm" onClick={clearFilters}>
+                  Reset Filters
+                </button>
+              )}
             </div>
           ) : (
             <div className="jobs-grid">
