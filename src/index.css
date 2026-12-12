@@ -939,4 +939,29 @@ a {
   .form-grid {
     grid-template-columns: 1fr;
   }
+
+  .page-header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* === Page Header Bar === */
+.page-header-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.page-header-bar h1 {
+  font-size: 1.75rem;
+  color: var(--color-text);
+}
+
+.page-header-subtitle {
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+  font-size: 0.95rem;
 }
