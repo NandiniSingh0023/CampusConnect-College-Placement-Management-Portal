@@ -12,6 +12,7 @@ import StudentDashboard from './pages/StudentDashboard'
 import StudentProfile from './pages/StudentProfile'
 import MyApplications from './pages/MyApplications'
 import AdminDashboard from './pages/AdminDashboard'
+import ManageJobs from './pages/ManageJobs'
 import ManageApplications from './pages/ManageApplications'
 import NotFound from './pages/NotFound'
 
@@ -56,6 +57,14 @@ function App() {
             element={
               <ProtectedRoute allowedRole="admin">
                 <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/jobs"
+            element={
+              <ProtectedRoute allowedRole="admin">
+                <ManageJobs />
               </ProtectedRoute>
             }
           />
