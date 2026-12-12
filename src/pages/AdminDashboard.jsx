@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Briefcase, ClipboardList, Clock, ShieldAlert } from 'lucide-react'
 import AdminSidebarLayout from '../components/AdminSidebarLayout'
 import PageHeader from '../components/PageHeader'
+import ResetDemoButton from '../components/ResetDemoButton'
 import StatusBadge from '../components/StatusBadge'
 import { usePlacement } from '../context/PlacementContext'
 
@@ -129,13 +130,14 @@ function AdminDashboard() {
             Post new campus openings or update student application statuses.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <Link to="/admin/jobs" className="btn btn-primary btn-sm">
             Add / Edit Jobs
           </Link>
           <Link to="/admin/applications" className="btn btn-outline btn-sm">
             Review Applications
           </Link>
+          <ResetDemoButton />
         </div>
       </div>
     </AdminSidebarLayout>

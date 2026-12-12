@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { AlertCircle, LogIn, ShieldAlert } from 'lucide-react'
+import ResetDemoButton from '../components/ResetDemoButton'
 import { useAuth } from '../context/AuthContext'
 import { DEMO_ADMIN_ACCOUNT, DEMO_STUDENT_ACCOUNT } from '../data/demoUsers'
 
@@ -155,6 +156,10 @@ function Login() {
               >
                 Use Demo Admin
               </button>
+            </div>
+
+            <div style={{ marginTop: '0.85rem', paddingTop: '0.75rem', borderTop: '1px solid var(--color-border)' }}>
+              <ResetDemoButton />
             </div>
           </div>
 
