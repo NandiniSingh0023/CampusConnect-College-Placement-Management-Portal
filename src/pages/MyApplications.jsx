@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Briefcase, CheckCircle2, Clock, FileText } from 'lucide-react'
 import StudentSidebarLayout from '../components/StudentSidebarLayout'
@@ -6,6 +7,8 @@ import StatusBadge from '../components/StatusBadge'
 import { useAuth } from '../context/AuthContext'
 import { usePlacement } from '../context/PlacementContext'
 
+const STATUS_TABS = ['All', 'Pending', 'Accepted', 'Rejected']
+
 /**
  * My Applications page displaying a student's submitted job applications
  * and their current statuses (Pending, Accepted, Rejected).
@@ -13,10 +16,16 @@ import { usePlacement } from '../context/PlacementContext'
 function MyApplications() {
   const { currentUser } = useAuth()
   const { applications } = usePlacement()
+  const [statusFilter, setStatusFilter] = useState('All')
 
   const studentApplications = applications.filter(
     (app) => app.studentId === currentUser?.id
   )
+
+  const filteredApplications =
+    statusFilter === 'All'
+      ? studentApplications
+      : studentApplications.filter((app) => app.status === statusFilter)
 
   const pendingCount = studentApplications.filter((app) => app.status === 'Pending').length
   const acceptedCount = studentApplications.filter((app) => app.status === 'Accepted').length
@@ -79,34 +88,59 @@ function MyApplications() {
           </Link>
         </div>
       ) : (
-        <div className="table-wrapper">
-          <table className="data-table">
-            <thead>
-              <tr>
-                <th>Job Title</th>
-                <th>Company Name</th>
-                <th>Application Date</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {studentApplications.map((app) => (
-                <tr key={app.id}>
-                  <td>
-                    <Link to={`/jobs/${app.jobId}`} className="text-link">
-                      {app.jobTitle}
-                    </Link>
-                  </td>
-                  <td>{app.company}</td>
-                  <td>{app.appliedDate}</td>
-                  <td>
-                    <StatusBadge status={app.status} />
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <>
+          <div className="filter-tabs" role="tablist" aria-label="Filter applications by status">
+            {STATUS_TABS.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                role="tab"
+                aria-selected={statusFilter === tab}
+                className={statusFilter === tab ? 'filter-tab active' : 'filter-tab'}
+                onClick={() => setStatusFilter(tab)}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          {filteredApplications.length === 0 ? (
+            <div className="panel-card" style={{ textAlign: 'center', padding: '2rem' }}>
+              <p style={{ color: 'var(--color-text-muted)' }}>
+                No applications with status <strong>{statusFilter}</strong>.
+              </p>
+            </div>
+          ) : (
+            <div className="table-wrapper">
+              <table className="data-table">
+                <thead>
+                  <tr>
+                    <th>Job Title</th>
+                    <th>Company Name</th>
+                    <th>Application Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredApplications.map((app) => (
+                    <tr key={app.id}>
+                      <td>
+                        <Link to={`/jobs/${app.jobId}`} className="text-link">
+                          {app.jobTitle}
+                        </Link>
+                      </td>
+                      <td>{app.company}</td>
+                      <td>{app.appliedDate}</td>
+                      <td>
+                        <StatusBadge status={app.status} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </>
       )}
     </StudentSidebarLayout>
   )
