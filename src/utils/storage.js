@@ -1,9 +1,9 @@
-import { INITIAL_DEMO_USERS } from '../data/demoUsers'
+import { INITIAL_DEMO_USERS } from '../data/demoUsers.js'
 import {
   INITIAL_DEMO_PROFILES,
   INITIAL_SAMPLE_APPLICATIONS,
   INITIAL_SAMPLE_JOBS,
-} from '../data/sampleJobs'
+} from '../data/sampleJobs.js'
 
 export const STORAGE_KEYS = {
   USERS: 'cc_demo_users',

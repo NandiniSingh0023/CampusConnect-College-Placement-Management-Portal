@@ -84,9 +84,15 @@ export function AuthProvider({ children }) {
 
   const updateCurrentUserName = (newName) => {
     if (!currentUser || !newName?.trim()) return
-    const updated = { ...currentUser, name: newName.trim() }
+    const trimmedName = newName.trim()
+    const updated = { ...currentUser, name: trimmedName }
     saveCurrentUser(updated)
     setCurrentUser(updated)
+
+    const updatedUsers = getUsers().map((u) =>
+      u.id === currentUser.id ? { ...u, name: trimmedName } : u
+    )
+    saveUsers(updatedUsers)
   }
 
   const value = {
