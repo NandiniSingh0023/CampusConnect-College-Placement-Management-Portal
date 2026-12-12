@@ -11,23 +11,9 @@ import Register from './pages/Register'
 import StudentDashboard from './pages/StudentDashboard'
 import StudentProfile from './pages/StudentProfile'
 import MyApplications from './pages/MyApplications'
+import AdminDashboard from './pages/AdminDashboard'
+import ManageApplications from './pages/ManageApplications'
 import NotFound from './pages/NotFound'
-
-function DashboardPlaceholder({ title }) {
-  return (
-    <section className="section">
-      <div className="container">
-        <div className="panel-card">
-          <h1>{title}</h1>
-          <p style={{ color: 'var(--color-text-muted)', marginTop: '0.5rem' }}>
-            You are signed in with demo LocalStorage authentication. Full dashboard features will
-            be added in the next phases.
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
 
 function App() {
   return (
@@ -69,7 +55,15 @@ function App() {
             path="/admin/dashboard"
             element={
               <ProtectedRoute allowedRole="admin">
-                <DashboardPlaceholder title="Admin Dashboard (Demo)" />
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/applications"
+            element={
+              <ProtectedRoute allowedRole="admin">
+                <ManageApplications />
               </ProtectedRoute>
             }
           />
