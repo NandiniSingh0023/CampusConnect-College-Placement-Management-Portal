@@ -160,6 +160,18 @@ a {
   gap: 0.65rem;
 }
 
+.nav-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-light);
+}
+
 @media (max-width: 768px) {
   .navbar-toggle {
     display: inline-flex;

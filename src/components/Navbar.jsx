@@ -1,15 +1,26 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
-import { Menu, X } from 'lucide-react'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { LayoutDashboard, LogOut, Menu, User, X } from 'lucide-react'
 import logo from '../assets/logo.svg'
+import { useAuth } from '../context/AuthContext'
 
 /**
- * Top navigation bar for CampusConnect with responsive mobile menu.
+ * Top navigation bar for CampusConnect with responsive mobile menu and demo auth actions.
  */
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { currentUser, isAuthenticated, isAdmin, logoutUser } = useAuth()
+  const navigate = useNavigate()
 
   const closeMenu = () => setMenuOpen(false)
+
+  const handleLogout = () => {
+    logoutUser()
+    closeMenu()
+    navigate('/login')
+  }
+
+  const dashboardPath = isAdmin ? '/admin/dashboard' : '/student/dashboard'
 
   return (
     <header className="navbar">
@@ -52,13 +63,41 @@ function Navbar() {
             About
           </NavLink>
 
+          {isAuthenticated && (
+            <NavLink
+              to={dashboardPath}
+              onClick={closeMenu}
+              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+                <LayoutDashboard size={16} />
+                {isAdmin ? 'Admin Panel' : 'Dashboard'}
+              </span>
+            </NavLink>
+          )}
+
           <div className="navbar-actions">
-            <Link to="/login" className="btn btn-outline btn-sm" onClick={closeMenu}>
-              Login
-            </Link>
-            <Link to="/register" className="btn btn-primary btn-sm" onClick={closeMenu}>
-              Register
-            </Link>
+            {isAuthenticated ? (
+              <>
+                <span className="nav-user-pill">
+                  <User size={15} />
+                  {currentUser.name}
+                </span>
+                <button type="button" className="btn btn-outline btn-sm" onClick={handleLogout}>
+                  <LogOut size={15} />
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="btn btn-outline btn-sm" onClick={closeMenu}>
+                  Login
+                </Link>
+                <Link to="/register" className="btn btn-primary btn-sm" onClick={closeMenu}>
+                  Register
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       </div>
