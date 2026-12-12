@@ -573,3 +573,88 @@ a {
     align-items: flex-start;
   }
 }
+
+/* === About & NotFound Pages === */
+.page-banner {
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-secondary-light) 100%);
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-banner h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-banner p {
+  color: var(--color-text-muted);
+  max-width: 640px;
+}
+
+.info-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.info-card h3 {
+  margin: 0.9rem 0 0.45rem;
+  font-size: 1.1rem;
+}
+
+.info-card p {
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.demo-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-secondary-light);
+  border: 1px solid #ddd6fe;
+  color: #4c1d95;
+  font-size: 0.92rem;
+}
+
+.demo-notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.not-found-page {
+  padding: 5rem 0;
+}
+
+.not-found-card {
+  max-width: 480px;
+  margin: 0 auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.not-found-code {
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.not-found-card h1 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.not-found-text {
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}

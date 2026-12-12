@@ -1,17 +1,23 @@
-import { GraduationCap } from 'lucide-react'
+import { Route, Routes } from 'react-router-dom'
+import Navbar from './components/Navbar'
+import Footer from './components/Footer'
+import Home from './pages/Home'
+import About from './pages/About'
+import NotFound from './pages/NotFound'
 
 function App() {
   return (
-    <main className="setup-placeholder">
-      <div className="setup-card">
-        <span className="setup-badge">Phase 1 Ready</span>
-        <h1 style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}>
-          <GraduationCap size={28} />
-          CampusConnect
-        </h1>
-        <p>College Placement Management Portal — React + Vite + Router setup complete.</p>
-      </div>
-    </main>
+    <div className="app-shell">
+      <Navbar />
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
   )
 }
 
