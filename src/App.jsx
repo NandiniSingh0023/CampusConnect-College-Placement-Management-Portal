@@ -10,6 +10,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import StudentDashboard from './pages/StudentDashboard'
 import StudentProfile from './pages/StudentProfile'
+import MyApplications from './pages/MyApplications'
 import NotFound from './pages/NotFound'
 
 function DashboardPlaceholder({ title }) {
@@ -53,6 +54,14 @@ function App() {
             element={
               <ProtectedRoute allowedRole="student">
                 <StudentProfile />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/student/applications"
+            element={
+              <ProtectedRoute allowedRole="student">
+                <MyApplications />
               </ProtectedRoute>
             }
           />
