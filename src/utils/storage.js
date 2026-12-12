@@ -1,4 +1,9 @@
 import { INITIAL_DEMO_USERS } from '../data/demoUsers'
+import {
+  INITIAL_DEMO_PROFILES,
+  INITIAL_SAMPLE_APPLICATIONS,
+  INITIAL_SAMPLE_JOBS,
+} from '../data/sampleJobs'
 
 export const STORAGE_KEYS = {
   USERS: 'cc_demo_users',
@@ -66,4 +71,71 @@ export function saveCurrentUser(user) {
  */
 export function clearCurrentUser() {
   localStorage.removeItem(STORAGE_KEYS.CURRENT_USER)
+}
+
+/**
+ * Return all job listings, seeding 8 initial sample jobs if none exist yet.
+ */
+export function getJobs() {
+  const existing = readFromStorage(STORAGE_KEYS.JOBS, null)
+  if (Array.isArray(existing)) {
+    return existing
+  }
+  writeToStorage(STORAGE_KEYS.JOBS, INITIAL_SAMPLE_JOBS)
+  return INITIAL_SAMPLE_JOBS
+}
+
+/**
+ * Save job listings array to LocalStorage.
+ */
+export function saveJobs(jobs) {
+  writeToStorage(STORAGE_KEYS.JOBS, jobs)
+}
+
+/**
+ * Return all job applications, seeding initial demo applications if unset.
+ */
+export function getApplications() {
+  const existing = readFromStorage(STORAGE_KEYS.APPLICATIONS, null)
+  if (Array.isArray(existing)) {
+    return existing
+  }
+  writeToStorage(STORAGE_KEYS.APPLICATIONS, INITIAL_SAMPLE_APPLICATIONS)
+  return INITIAL_SAMPLE_APPLICATIONS
+}
+
+/**
+ * Save job applications array to LocalStorage.
+ */
+export function saveApplications(applications) {
+  writeToStorage(STORAGE_KEYS.APPLICATIONS, applications)
+}
+
+/**
+ * Return student profiles map keyed by student user ID.
+ */
+export function getProfiles() {
+  const existing = readFromStorage(STORAGE_KEYS.PROFILES, null)
+  if (existing && typeof existing === 'object' && !Array.isArray(existing)) {
+    return existing
+  }
+  writeToStorage(STORAGE_KEYS.PROFILES, INITIAL_DEMO_PROFILES)
+  return INITIAL_DEMO_PROFILES
+}
+
+/**
+ * Save student profiles map to LocalStorage.
+ */
+export function saveProfiles(profiles) {
+  writeToStorage(STORAGE_KEYS.PROFILES, profiles)
+}
+
+/**
+ * Reset all CampusConnect LocalStorage data back to initial demo seed values.
+ */
+export function resetAllDemoData() {
+  writeToStorage(STORAGE_KEYS.USERS, INITIAL_DEMO_USERS)
+  writeToStorage(STORAGE_KEYS.JOBS, INITIAL_SAMPLE_JOBS)
+  writeToStorage(STORAGE_KEYS.APPLICATIONS, INITIAL_SAMPLE_APPLICATIONS)
+  writeToStorage(STORAGE_KEYS.PROFILES, INITIAL_DEMO_PROFILES)
 }
