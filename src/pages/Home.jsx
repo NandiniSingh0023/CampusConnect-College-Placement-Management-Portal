@@ -8,33 +8,7 @@ import {
   Search,
   UserPlus,
 } from 'lucide-react'
-
-const FEATURED_JOBS = [
-  {
-    id: 'job-1',
-    title: 'Frontend Developer Intern',
-    company: 'TechNova Solutions',
-    location: 'Bengaluru (Hybrid)',
-    type: 'Internship',
-    category: 'Software Development',
-  },
-  {
-    id: 'job-2',
-    title: 'Junior Software Engineer',
-    company: 'CloudPulse Systems',
-    location: 'Pune',
-    type: 'Full-Time',
-    category: 'Software Development',
-  },
-  {
-    id: 'job-3',
-    title: 'Data Analyst Trainee',
-    company: 'FinEdge Analytics',
-    location: 'Hyderabad',
-    type: 'Full-Time',
-    category: 'Data & Analytics',
-  },
-]
+import { usePlacement } from '../context/PlacementContext'
 
 const HOW_IT_WORKS_STEPS = [
   {
@@ -67,6 +41,9 @@ const HOW_IT_WORKS_STEPS = [
  * CampusConnect Home page with Hero, About overview, Featured Jobs, and How It Works.
  */
 function Home() {
+  const { jobs } = usePlacement()
+  const featuredJobs = jobs.slice(0, 3)
+
   return (
     <div className="home-page">
       {/* Hero Section */}
@@ -96,7 +73,7 @@ function Home() {
             <h3>Portal Highlights</h3>
             <div className="hero-stats">
               <div className="stat-box">
-                <strong>8+</strong>
+                <strong>{jobs.length}</strong>
                 <span>Active Sample Drives</span>
               </div>
               <div className="stat-box">
@@ -147,7 +124,7 @@ function Home() {
           </div>
 
           <div className="card-grid three-col">
-            {FEATURED_JOBS.map((job) => (
+            {featuredJobs.map((job) => (
               <article key={job.id} className="feature-job-card">
                 <span className="job-pill">{job.type}</span>
                 <h3>{job.title}</h3>
@@ -161,8 +138,8 @@ function Home() {
                 </p>
                 <div className="job-card-footer">
                   <span className="job-category">{job.category}</span>
-                  <Link to="/jobs" className="text-link">
-                    Explore <ArrowRight size={15} />
+                  <Link to={`/jobs/${job.id}`} className="text-link">
+                    Details <ArrowRight size={15} />
                   </Link>
                 </div>
               </article>
