@@ -1,12 +1,24 @@
-import { Briefcase } from 'lucide-react'
+import { useState } from 'react'
+import { Briefcase, Building2, Search } from 'lucide-react'
 import JobCard from '../components/JobCard'
 import { usePlacement } from '../context/PlacementContext'
 
 /**
- * Job Listings page displaying available campus placement opportunities.
+ * Job Listings page displaying available campus placement opportunities with search.
  */
 function Jobs() {
   const { jobs } = usePlacement()
+  const [titleQuery, setTitleQuery] = useState('')
+  const [companyQuery, setCompanyQuery] = useState('')
+
+  const normalizedTitle = titleQuery.trim().toLowerCase()
+  const normalizedCompany = companyQuery.trim().toLowerCase()
+
+  const filteredJobs = jobs.filter((job) => {
+    const matchesTitle = job.title.toLowerCase().includes(normalizedTitle)
+    const matchesCompany = job.company.toLowerCase().includes(normalizedCompany)
+    return matchesTitle && matchesCompany
+  })
 
   return (
     <div className="page-wrapper">
@@ -23,17 +35,52 @@ function Jobs() {
 
       <section className="section">
         <div className="container">
-          {jobs.length === 0 ? (
+          <div className="jobs-toolbar">
+            <div className="filter-bar">
+              <div className="search-input-wrap">
+                <Search size={16} className="search-input-icon" />
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="Search by job title..."
+                  aria-label="Search by job title"
+                  value={titleQuery}
+                  onChange={(e) => setTitleQuery(e.target.value)}
+                />
+              </div>
+
+              <div className="search-input-wrap">
+                <Building2 size={16} className="search-input-icon" />
+                <input
+                  type="text"
+                  className="form-input"
+                  placeholder="Search by company..."
+                  aria-label="Search by company"
+                  value={companyQuery}
+                  onChange={(e) => setCompanyQuery(e.target.value)}
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="results-summary">
+            <span>
+              Showing <strong>{filteredJobs.length}</strong> of <strong>{jobs.length}</strong>{' '}
+              opportunities
+            </span>
+          </div>
+
+          {filteredJobs.length === 0 ? (
             <div className="panel-card" style={{ textAlign: 'center', padding: '2.5rem' }}>
               <Briefcase size={32} style={{ color: 'var(--color-primary)', marginBottom: '0.5rem' }} />
-              <h3>No Job Listings Found</h3>
+              <h3>No Matching Job Listings</h3>
               <p style={{ color: 'var(--color-text-muted)', marginTop: '0.35rem' }}>
-                No placement drives are currently listed. Check back soon!
+                Try adjusting your job title or company search query.
               </p>
             </div>
           ) : (
             <div className="jobs-grid">
-              {jobs.map((job) => (
+              {filteredJobs.map((job) => (
                 <JobCard key={job.id} job={job} />
               ))}
             </div>
