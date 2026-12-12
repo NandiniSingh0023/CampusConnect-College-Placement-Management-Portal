@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ProtectedRoute from './components/ProtectedRoute'
+import ScrollToTop from './components/ScrollToTop'
 import Home from './pages/Home'
 import About from './pages/About'
 import Jobs from './pages/Jobs'
@@ -19,6 +20,7 @@ import NotFound from './pages/NotFound'
 function App() {
   return (
     <div className="app-shell">
+      <ScrollToTop />
       <Navbar />
       <main className="main-content">
         <Routes>
